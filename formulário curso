@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+&nbsp; <meta charset="UTF-8" />
+
+&nbsp; <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+&nbsp; <title>Ficha de Inscrição – Relacionamento com o Cliente e Técnicas de Vendas</title>
+
+&nbsp; <style>
+
+&nbsp;   :root{
+
+&nbsp;     --bg:#0f172a;--panel:#0b1224;--muted:#111827;--muted2:#1f2937;--text:#e5e7eb;--sub:#9ca3af;--brand:#22d3ee;--ok:#10b981;--warn:#f59e0b;--danger:#ef4444;--radius:16px
+
+&nbsp;   }
+
+&nbsp;   \*{box-sizing:border-box}
+
+&nbsp;   body{margin:0;background:linear-gradient(180deg,var(--bg),#0a132a);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica Neue,Arial}
+
+&nbsp;   .container{max-width:1100px;margin:24px auto;padding:0 16px}
+
+&nbsp;   header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+
+&nbsp;   .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#60a5fa);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+&nbsp;   h1{font-size:1.5rem;margin:0}
+
+&nbsp;   p.sub{margin:0;color:var(--sub)}
+
+&nbsp;   .tabs{display:flex;gap:8px;margin:12px 0 20px}
+
+&nbsp;   .tab{border:1px solid rgba(255,255,255,.08);background:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer}
+
+&nbsp;   .tab.active{outline:2px solid var(--brand);}
+
+&nbsp;   .card{background:linear-gradient(180deg,var(--panel),#0b152e);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+
+&nbsp;   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+
+&nbsp;   .col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-3{grid-column:span 3}
+
+&nbsp;   @media (max-width:900px){.col-8,.col-6,.col-4,.col-3{grid-column:span 12}}
+
+&nbsp;   label{display:block;margin:8px 0 6px;color:var(--sub)}
+
+&nbsp;   input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--muted2);color:var(--text);outline:none}
+
+&nbsp;   input:focus,select:focus,textarea:focus{border-color:var(--brand)}
+
+&nbsp;   textarea{min-height:84px;resize:vertical}
+
+&nbsp;   .row{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+
+&nbsp;   .row>div{grid-column:span 12}
+
+&nbsp;   .row .span-6{grid-column:span 6}
+
+&nbsp;   .row .span-4{grid-column:span 4}
+
+&nbsp;   .row .span-3{grid-column:span 3}
+
+&nbsp;   .help{font-size:.85rem;color:var(--sub)}
+
+&nbsp;   .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+&nbsp;   button{border:1px solid rgba(255,255,255,.08);background:var(--muted);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer}
+
+&nbsp;   button.primary{background:linear-gradient(135deg,var(--brand),#38bdf8);color:#06223a;font-weight:600}
+
+&nbsp;   button.ok{background:linear-gradient(135deg,var(--ok),#34d399);color:#052b1b;font-weight:600}
+
+&nbsp;   button.warn{background:linear-gradient(135deg,var(--warn),#fbbf24);color:#3a2305;font-weight:600}
+
+&nbsp;   button.ghost{background:transparent}
+
+&nbsp;   .terms{border:1px dashed rgba(255,255,255,.15);border-radius:12px;padding:12px}
+
+&nbsp;   table{width:100%;border-collapse:collapse}
+
+&nbsp;   th,td{border-bottom:1px solid rgba(255,255,255,.06);padding:10px;text-align:left;font-size:.95rem}
+
+&nbsp;   th{color:#cbd5e1}
+
+&nbsp;   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+
+&nbsp;   .tag{display:inline-block;font-size:.8rem;background:#0e1b36;color:#cfeffd;border:1px solid rgba(255,255,255,.08);padding:4px 8px;border-radius:999px}
+
+&nbsp;   .req::after{content:" \*";color:#fda4af}
+
+&nbsp;   .footer-note{color:var(--sub);font-size:.85rem;margin-top:12px}
+
+&nbsp; </style>
+
+</head>
+
+<body>
+
+&nbsp; <div class="container">
+
+&nbsp;   <header>
+
+&nbsp;     <div class="logo" aria-hidden="true"></div>
+
+&nbsp;     <div>
+
+&nbsp;       <h1>Ficha de Inscrição – Relacionamento com o Cliente e Técnicas de Vendas</h1>
+
+&nbsp;       <p class="sub">Modalidade: Presencial • Carga horária: 20h (5 dias, 4h/dia) • Local: Converta Educação Profissional (9º andar) – Rio de Janeiro – RJ</p>
+
+&nbsp;     </div>
+
+&nbsp;   </header>
+
+
+
+&nbsp;   <div class="tabs">
+
+&nbsp;     <div class="tab active" data-tab="form">Inscrição</div>
+
+&nbsp;     <div class="tab" data-tab="report">Relatório</div>
+
+&nbsp;     <div class="tab" data-tab="about">Termos</div>
+
+&nbsp;   </div>
+
+
+
+&nbsp;   <!-- FORM -->
+
+&nbsp;   <section id="form" class="card">
+
+&nbsp;     <form id="formInscricao" autocomplete="on">
+
+&nbsp;       <h2>1. Dados do Participante</h2>
+
+&nbsp;       <div class="grid">
+
+&nbsp;         <div class="col-8">
+
+&nbsp;           <label for="nome" class="req">Nome completo</label>
+
+&nbsp;           <input id="nome" name="nome" type="text" required />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-4">
+
+&nbsp;           <label for="nasc" class="req">Data de nascimento</label>
+
+&nbsp;           <input id="nasc" name="nasc" type="date" required />
+
+&nbsp;         </div>
+
+
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="idade">Idade (auto)</label>
+
+&nbsp;           <input id="idade" name="idade" type="number" inputmode="numeric" readonly />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="sexo">Sexo</label>
+
+&nbsp;           <select id="sexo" name="sexo">
+
+&nbsp;             <option value="">Selecione</option>
+
+&nbsp;             <option>Masculino</option>
+
+&nbsp;             <option>Feminino</option>
+
+&nbsp;             <option>Outro</option>
+
+&nbsp;           </select>
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="cpf" class="req">CPF</label>
+
+&nbsp;           <input id="cpf" name="cpf" type="text" required placeholder="000.000.000-00" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="rg">RG</label>
+
+&nbsp;           <input id="rg" name="rg" type="text" />
+
+&nbsp;         </div>
+
+
+
+&nbsp;         <div class="col-2">
+
+&nbsp;           <label for="orgao">Órgão Emissor</label>
+
+&nbsp;           <input id="orgao" name="orgao" type="text" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-2">
+
+&nbsp;           <label for="uf">UF</label>
+
+&nbsp;           <input id="uf" name="uf" maxlength="2" placeholder="RJ" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-8">
+
+&nbsp;           <label for="endereco">Endereço completo</label>
+
+&nbsp;           <input id="endereco" name="endereco" type="text" />
+
+&nbsp;         </div>
+
+
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="bairro">Bairro</label>
+
+&nbsp;           <input id="bairro" name="bairro" type="text" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="cidade">Cidade</label>
+
+&nbsp;           <input id="cidade" name="cidade" type="text" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-2">
+
+&nbsp;           <label for="cep">CEP</label>
+
+&nbsp;           <input id="cep" name="cep" type="text" placeholder="00000-000" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-4">
+
+&nbsp;           <label for="cel">Telefone celular</label>
+
+&nbsp;           <input id="cel" name="cel" type="tel" placeholder="(21) 99999-9999" />
+
+&nbsp;         </div>
+
+
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label for="email" class="req">E-mail</label>
+
+&nbsp;           <input id="email" name="email" type="email" required />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label for="escolaridade">Escolaridade</label>
+
+&nbsp;           <select id="escolaridade" name="escolaridade">
+
+&nbsp;             <option value="">Selecione</option>
+
+&nbsp;             <option>Ensino médio completo</option>
+
+&nbsp;             <option>Superior em andamento</option>
+
+&nbsp;             <option>Superior completo</option>
+
+&nbsp;           </select>
+
+&nbsp;         </div>
+
+
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label for="situacao">Situação profissional</label>
+
+&nbsp;           <select id="situacao" name="situacao">
+
+&nbsp;             <option value="">Selecione</option>
+
+&nbsp;             <option>Empregado</option>
+
+&nbsp;             <option>Em busca de recolocação</option>
+
+&nbsp;           </select>
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label for="areaInteresse">Área de interesse</label>
+
+&nbsp;           <input id="areaInteresse" name="areaInteresse" type="text" />
+
+&nbsp;         </div>
+
+&nbsp;       </div>
+
+
+
+&nbsp;       <h2 style="margin-top:18px">2. Dados do Curso</h2>
+
+&nbsp;       <div class="grid">
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label>Curso</label>
+
+&nbsp;           <input value="Relacionamento com o Cliente e Técnicas de Vendas" disabled />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label>Modalidade</label>
+
+&nbsp;           <input value="Presencial" disabled />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="turma">Turma nº</label>
+
+&nbsp;           <input id="turma" name="turma" type="text" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label>Carga horária</label>
+
+&nbsp;           <input value="20h (5 dias, 4h/dia)" disabled />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-6">
+
+&nbsp;           <label>Local</label>
+
+&nbsp;           <input value="Converta Educação Profissional (9º andar) – Rio de Janeiro – RJ" disabled />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="periodoIni">Período da turma (início)</label>
+
+&nbsp;           <input id="periodoIni" name="periodoIni" type="date" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="periodoFim">Período da turma (fim)</label>
+
+&nbsp;           <input id="periodoFim" name="periodoFim" type="date" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-3">
+
+&nbsp;           <label for="horario">Horário</label>
+
+&nbsp;           <select id="horario" name="horario">
+
+&nbsp;             <option value="">Selecione</option>
+
+&nbsp;             <option>Manhã</option>
+
+&nbsp;             <option>Tarde</option>
+
+&nbsp;           </select>
+
+&nbsp;         </div>
+
+&nbsp;       </div>
+
+
+
+&nbsp;       <h2 style="margin-top:18px">3. Documentos Necessários (upload opcional)</h2>
+
+&nbsp;       <div class="grid">
+
+&nbsp;         <div class="col-4">
+
+&nbsp;           <label for="docId">Documento de identidade (RG/CNH) – PDF/JPG</label>
+
+&nbsp;           <input id="docId" name="docId" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-4">
+
+&nbsp;           <label for="docCpf">CPF – PDF/JPG</label>
+
+&nbsp;           <input id="docCpf" name="docCpf" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+
+&nbsp;         </div>
+
+&nbsp;         <div class="col-4">
+
+&nbsp;           <label for="docComprovante">Comprovante de residência (mês atual) – PDF/JPG</label>
+
+&nbsp;           <input id="docComprovante" name="docComprovante" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+
+&nbsp;         </div>
+
+&nbsp;       </div>
+
+
+
+&nbsp;       <h2 style="margin-top:18px">4. Termos de Inscrição</h2>
+
+&nbsp;       <div class="terms">
+
+&nbsp;         <p class="help">Ao marcar a caixa abaixo, você declara estar ciente de que: vagas limitadas por ordem de inscrição confirmada; a matrícula só se efetiva após entrega da documentação; a Converta poderá alterar datas/horários por motivos operacionais, com aviso prévio; autoriza o uso de imagem em registros institucionais (se aplicável); e a conclusão do curso não garante indicação a vaga de trabalho.</p>
+
+&nbsp;         <label><input type="checkbox" id="aceite" required /> Li e concordo com os Termos de Inscrição.</label>
+
+&nbsp;       </div>
+
+
+
+&nbsp;       <div class="actions">
+
+&nbsp;         <button type="submit" class="primary">Enviar inscrição</button>
+
+&nbsp;         <button type="button" id="limpar" class="ghost">Limpar</button>
+
+&nbsp;         <span class="tag" id="statusMsg" aria-live="polite"></span>
+
+&nbsp;       </div>
+
+&nbsp;       <p class="footer-note">Os dados são salvos localmente (navegador) e também adicionados ao Relatório. Você pode exportar para CSV/Excel e imprimir.</p>
+
+&nbsp;     </form>
+
+&nbsp;   </section>
+
+
+
+&nbsp;   <!-- REPORT -->
+
+&nbsp;   <section id="report" class="card" style="display:none">
+
+&nbsp;     <h2>Relatório de Inscrições</h2>
+
+&nbsp;     <div class="toolbar">
+
+&nbsp;       <input id="filtroBusca" placeholder="Buscar por nome, CPF ou e-mail" />
+
+&nbsp;       <select id="filtroHorario"><option value="">Horário</option><option>Manhã</option><option>Tarde</option></select>
+
+&nbsp;       <select id="filtroSituacao"><option value="">Situação</option><option>Empregado</option><option>Em busca de recolocação</option></select>
+
+&nbsp;       <select id="filtroEscolaridade">
+
+&nbsp;         <option value="">Escolaridade</option>
+
+&nbsp;         <option>Ensino médio completo</option>
+
+&nbsp;         <option>Superior em andamento</option>
+
+&nbsp;         <option>Superior completo</option>
+
+&nbsp;       </select>
+
+&nbsp;       <input id="filtroDataIni" type="date" />
+
+&nbsp;       <input id="filtroDataFim" type="date" />
+
+&nbsp;       <button id="btnFiltrar">Aplicar filtros</button>
+
+&nbsp;       <button id="btnLimparFiltros" class="ghost">Limpar filtros</button>
+
+&nbsp;       <button id="btnExport" class="ok">Exportar CSV</button>
+
+&nbsp;       <button id="btnImprimir" class="warn">Imprimir</button>
+
+&nbsp;     </div>
+
+&nbsp;     <div style="overflow:auto">
+
+&nbsp;       <table id="tabela">
+
+&nbsp;         <thead>
+
+&nbsp;           <tr>
+
+&nbsp;             <th>Data inscrição</th>
+
+&nbsp;             <th>Turma</th>
+
+&nbsp;             <th>Nome</th>
+
+&nbsp;             <th>CPF</th>
+
+&nbsp;             <th>E-mail</th>
+
+&nbsp;             <th>Telefone</th>
+
+&nbsp;             <th>Idade</th>
+
+&nbsp;             <th>Sexo</th>
+
+&nbsp;             <th>Escolaridade</th>
+
+&nbsp;             <th>Situação</th>
+
+&nbsp;             <th>Horário</th>
+
+&nbsp;             <th>Período</th>
+
+&nbsp;             <th>Cidade</th>
+
+&nbsp;           </tr>
+
+&nbsp;         </thead>
+
+&nbsp;         <tbody></tbody>
+
+&nbsp;       </table>
+
+&nbsp;     </div>
+
+&nbsp;   </section>
+
+
+
+&nbsp;   <!-- TERMS READ-ONLY -->
+
+&nbsp;   <section id="about" class="card" style="display:none">
+
+&nbsp;     <h2>Termos de Inscrição</h2>
+
+&nbsp;     <ul>
+
+&nbsp;       <li>As vagas são limitadas e preenchidas por ordem de inscrição confirmada.</li>
+
+&nbsp;       <li>A matrícula só será efetivada após entrega de toda a documentação exigida.</li>
+
+&nbsp;       <li>A Converta reserva-se o direito de alterar datas ou horários por motivos operacionais, com aviso prévio.</li>
+
+&nbsp;       <li>O participante autoriza o uso de sua imagem em registros institucionais, se aplicável.</li>
+
+&nbsp;       <li>A conclusão do curso não garante indicação a vaga de trabalho.</li>
+
+&nbsp;     </ul>
+
+&nbsp;   </section>
+
+&nbsp; </div>
+
+
+
+&nbsp; <script>
+
+&nbsp;   // ===== Utilidades =====
+
+&nbsp;   const $ = (sel, root=document) => root.querySelector(sel);
+
+&nbsp;   const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+&nbsp;   const storeKey = 'inscricoes\_converta\_v1';
+
+
+
+&nbsp;   const onlyDigits = s => (s||'').replace(/\\D+/g,'');
+
+
+
+&nbsp;   function mascaraCPF(v){
+
+&nbsp;     v = onlyDigits(v).slice(0,11);
+
+&nbsp;     return v.replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d{1,2})$/,'$1-$2');
+
+&nbsp;   }
+
+&nbsp;   function validaCPF(cpf){
+
+&nbsp;     cpf = onlyDigits(cpf);
+
+&nbsp;     if(!cpf || cpf.length!==11 || /(\\d)\\1{10}/.test(cpf)) return false;
+
+&nbsp;     let soma=0, rest;
+
+&nbsp;     for(let i=1;i<=9;i++) soma+=parseInt(cpf.substring(i-1,i))\*(11-i);
+
+&nbsp;     rest=(soma\*10)%11; if(rest===10||rest===11) rest=0; if(rest!==parseInt(cpf.substring(9,10))) return false;
+
+&nbsp;     soma=0; for(let i=1;i<=10;i++) soma+=parseInt(cpf.substring(i-1,i))\*(12-i);
+
+&nbsp;     rest=(soma\*10)%11; if(rest===10||rest===11) rest=0; return rest===parseInt(cpf.substring(10,11));
+
+&nbsp;   }
+
+&nbsp;   function mascaraCEP(v){ v = onlyDigits(v).slice(0,8); return v.replace(/(\\d{5})(\\d{1,3})/,'$1-$2'); }
+
+&nbsp;   function mascaraTel(v){ v = onlyDigits(v).slice(0,11); return v.length>10 ? v.replace(/(\\d{2})(\\d{5})(\\d{4})/,'($1) $2-$3') : v.replace(/(\\d{2})(\\d{4})(\\d{4})/,'($1) $2-$3'); }
+
+
+
+&nbsp;   function calcIdade(iso){
+
+&nbsp;     if(!iso) return '';
+
+&nbsp;     const d = new Date(iso);
+
+&nbsp;     if(isNaN(d)) return '';
+
+&nbsp;     const t = new Date();
+
+&nbsp;     let idade = t.getFullYear()-d.getFullYear();
+
+&nbsp;     const m = t.getMonth()-d.getMonth();
+
+&nbsp;     if(m<0 || (m===0 \&\& t.getDate()<d.getDate())) idade--;
+
+&nbsp;     return String(idade);
+
+&nbsp;   }
+
+
+
+&nbsp;   function getInscricoes(){
+
+&nbsp;     try{ return JSON.parse(localStorage.getItem(storeKey)||'\[]'); }catch{ return \[]; }
+
+&nbsp;   }
+
+&nbsp;   function setInscricoes(arr){ localStorage.setItem(storeKey, JSON.stringify(arr)); }
+
+
+
+&nbsp;   function addInscricao(data){
+
+&nbsp;     const arr = getInscricoes();
+
+&nbsp;     arr.push(data); setInscricoes(arr);
+
+&nbsp;   }
+
+
+
+&nbsp;   function toCSV(rows){
+
+&nbsp;     const esc = v => '"'+String(v??'').replaceAll('"','""')+'"';
+
+&nbsp;     const head = Object.keys(rows\[0]||{}).map(esc).join(',');
+
+&nbsp;     const body = rows.map(r=>Object.values(r).map(esc).join(',')).join('\\n');
+
+&nbsp;     return head + '\\n' + body;
+
+&nbsp;   }
+
+
+
+&nbsp;   function download(filename, content){
+
+&nbsp;     const blob = new Blob(\[content], {type:'text/csv;charset=utf-8;'});
+
+&nbsp;     const a = document.createElement('a');
+
+&nbsp;     a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+
+&nbsp;     setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+
+&nbsp;   }
+
+
+
+&nbsp;   // ===== Tabs =====
+
+&nbsp;   $$('.tab').forEach(t=>t.addEventListener('click',()=>{
+
+&nbsp;     $$('.tab').forEach(x=>x.classList.remove('active'));
+
+&nbsp;     t.classList.add('active');
+
+&nbsp;     const tab = t.getAttribute('data-tab');
+
+&nbsp;     \['form','report','about'].forEach(id=>{ $('#'+id).style.display = (id===tab)?'block':'none'; });
+
+&nbsp;     if(tab==='report') renderTabela();
+
+&nbsp;   }));
+
+
+
+&nbsp;   // ===== Form behaviors =====
+
+&nbsp;   $('#nasc').addEventListener('change', e=>{ $('#idade').value = calcIdade(e.target.value); });
+
+&nbsp;   $('#cpf').addEventListener('input', e=>{ e.target.value = mascaraCPF(e.target.value); });
+
+&nbsp;   $('#cep').addEventListener('input', e=>{ e.target.value = mascaraCEP(e.target.value); });
+
+&nbsp;   $('#cel').addEventListener('input', e=>{ e.target.value = mascaraTel(e.target.value); });
+
+
+
+&nbsp;   $('#limpar').addEventListener('click', ()=>{ $('#formInscricao').reset(); $('#idade').value=''; $('#statusMsg').textContent=''; });
+
+
+
+&nbsp;   $('#formInscricao').addEventListener('submit', (ev)=>{
+
+&nbsp;     ev.preventDefault();
+
+&nbsp;     const f = ev.target;
+
+&nbsp;     // validações básicas
+
+&nbsp;     if(!validaCPF(f.cpf.value)){
+
+&nbsp;       alert('CPF inválido. Verifique e tente novamente.');
+
+&nbsp;       f.cpf.focus(); return;
+
+&nbsp;     }
+
+&nbsp;     if(!$('#aceite').checked){
+
+&nbsp;       alert('É necessário aceitar os Termos de Inscrição.');
+
+&nbsp;       return;
+
+&nbsp;     }
+
+
+
+&nbsp;     const now = new Date();
+
+&nbsp;     const data = {
+
+&nbsp;       data\_inscricao: now.toLocaleString(),
+
+&nbsp;       turma: f.turma.value.trim(),
+
+&nbsp;       nome: f.nome.value.trim(),
+
+&nbsp;       cpf: f.cpf.value.trim(),
+
+&nbsp;       email: f.email.value.trim(),
+
+&nbsp;       telefone: f.cel.value.trim(),
+
+&nbsp;       idade: calcIdade(f.nasc.value),
+
+&nbsp;       sexo: f.sexo.value,
+
+&nbsp;       escolaridade: f.escolaridade.value,
+
+&nbsp;       situacao: f.situacao.value,
+
+&nbsp;       horario: f.horario.value,
+
+&nbsp;       periodo: (f.periodoIni.value? new Date(f.periodoIni.value).toLocaleDateString(): '') + (f.periodoFim.value? ' a '+ new Date(f.periodoFim.value).toLocaleDateString(): ''),
+
+&nbsp;       cidade: f.cidade.value.trim(),
+
+&nbsp;       bairro: f.bairro.value.trim(),
+
+&nbsp;       nasc: f.nasc.value,
+
+&nbsp;       rg: f.rg.value.trim(),
+
+&nbsp;       orgao: f.orgao.value.trim(),
+
+&nbsp;       uf: f.uf.value.trim(),
+
+&nbsp;       endereco: f.endereco.value.trim(),
+
+&nbsp;       cep: f.cep.value.trim(),
+
+&nbsp;       area\_interesse: f.areaInteresse.value.trim(),
+
+&nbsp;     };
+
+
+
+&nbsp;     addInscricao(data);
+
+&nbsp;     $('#statusMsg').textContent = 'Inscrição salva! Vá até a aba Relatório para visualizar.';
+
+&nbsp;     f.reset(); $('#idade').value='';
+
+&nbsp;   });
+
+
+
+&nbsp;   // ===== Report behaviours =====
+
+&nbsp;   function aplicaFiltros(rows){
+
+&nbsp;     const q = $('#filtroBusca').value.trim().toLowerCase();
+
+&nbsp;     const h = $('#filtroHorario').value;
+
+&nbsp;     const s = $('#filtroSituacao').value;
+
+&nbsp;     const e = $('#filtroEscolaridade').value;
+
+&nbsp;     const di = $('#filtroDataIni').value ? new Date($('#filtroDataIni').value) : null;
+
+&nbsp;     const df = $('#filtroDataFim').value ? new Date($('#filtroDataFim').value) : null;
+
+&nbsp;     return rows.filter(r=>{
+
+&nbsp;       const okQ = !q || \[r.nome,r.cpf,r.email].some(v=>String(v||'').toLowerCase().includes(q));
+
+&nbsp;       const okH = !h || r.horario===h;
+
+&nbsp;       const okS = !s || r.situacao===s;
+
+&nbsp;       const okE = !e || r.escolaridade===e;
+
+&nbsp;       const diok = !di || (r.nasc \&\& new Date(r.nasc) >= di); // exemplo: filtra pela data de nascimento
+
+&nbsp;       const dfok = !df || (r.nasc \&\& new Date(r.nasc) <= df);
+
+&nbsp;       return okQ \&\& okH \&\& okS \&\& okE \&\& diok \&\& dfok;
+
+&nbsp;     });
+
+&nbsp;   }
+
+
+
+&nbsp;   function renderTabela(){
+
+&nbsp;     const tbody = $('#tabela tbody');
+
+&nbsp;     tbody.innerHTML='';
+
+&nbsp;     const dados = aplicaFiltros(getInscricoes());
+
+&nbsp;     for(const r of dados){
+
+&nbsp;       const tr = document.createElement('tr');
+
+&nbsp;       tr.innerHTML = `
+
+&nbsp;         <td>${r.data\_inscricao||''}</td>
+
+&nbsp;         <td>${r.turma||''}</td>
+
+&nbsp;         <td>${r.nome||''}</td>
+
+&nbsp;         <td>${r.cpf||''}</td>
+
+&nbsp;         <td>${r.email||''}</td>
+
+&nbsp;         <td>${r.telefone||''}</td>
+
+&nbsp;         <td>${r.idade||''}</td>
+
+&nbsp;         <td>${r.sexo||''}</td>
+
+&nbsp;         <td>${r.escolaridade||''}</td>
+
+&nbsp;         <td>${r.situacao||''}</td>
+
+&nbsp;         <td>${r.horario||''}</td>
+
+&nbsp;         <td>${r.periodo||''}</td>
+
+&nbsp;         <td>${r.cidade||''}</td>
+
+&nbsp;       `;
+
+&nbsp;       tbody.appendChild(tr);
+
+&nbsp;     }
+
+&nbsp;   }
+
+
+
+&nbsp;   $('#btnFiltrar').addEventListener('click', renderTabela);
+
+&nbsp;   $('#btnLimparFiltros').addEventListener('click', ()=>{
+
+&nbsp;     $('#filtroBusca').value=''; $('#filtroHorario').value=''; $('#filtroSituacao').value=''; $('#filtroEscolaridade').value=''; $('#filtroDataIni').value=''; $('#filtroDataFim').value=''; renderTabela();
+
+&nbsp;   });
+
+&nbsp;   $('#btnExport').addEventListener('click', ()=>{
+
+&nbsp;     const rows = aplicaFiltros(getInscricoes());
+
+&nbsp;     if(!rows.length){ alert('Não há dados para exportar.'); return; }
+
+&nbsp;     download('inscricoes.csv', toCSV(rows));
+
+&nbsp;   });
+
+&nbsp;   $('#btnImprimir').addEventListener('click', ()=>{ window.print(); });
+
+
+
+&nbsp;   // Primeira renderização
+
+&nbsp;   renderTabela();
+
+&nbsp; </script>
+
+</body>
+
+</html>
+
+# 
+
